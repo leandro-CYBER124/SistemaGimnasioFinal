@@ -305,13 +305,15 @@ INSERT INTO dbo.permiso (id_permiso, codigo, descripcion) VALUES
 SET IDENTITY_INSERT dbo.permiso OFF;
 
 INSERT INTO dbo.rol_permiso (id_rol, id_permiso) VALUES
+--permisos de Administrador
 (1, 1), (1, 2), (1, 3), (1, 4), (1, 5), (1, 6), (1, 7),
+--permisos de Recepcionista
 (2, 1), (2, 4), (2, 6);
 
 SET IDENTITY_INSERT dbo.usuario ON;
 INSERT INTO dbo.usuario (id_usuario, documento, nombre_completo, clave_hash, id_rol, estado) VALUES
-(1, N'10000001', N'Carolina Benítez', '240be518fabd2724ddb6f04eeb1da5967448d7e831c08c8fa822809f74c720a9', 1),
-(2, N'10000002', N'Diego Romero',     '5d37ed314cf2b5c8462b52b12cd512e2ac4a180e75598da4f12bfb0dea6d0a67', 1);
+(1, N'43848028', N'Leandro Vallejo', '240be518fabd2724ddb6f04eeb1da5967448d7e831c08c8fa822809f74c720a9', 1),
+(2, N'28790136', N'Daniela Ordoñez', '5d37ed314cf2b5c8462b52b12cd512e2ac4a180e75598da4f12bfb0dea6d0a67', 1);
 SET IDENTITY_INSERT dbo.usuario OFF;
 
 SET IDENTITY_INSERT dbo.plan_membresia ON;
@@ -430,9 +432,7 @@ INSERT INTO dbo.asistencia (id_socio, fecha_hora, permitido, motivo, id_usuario)
 (5, DATEADD(MINUTE, 665, CAST(@hoy AS DATETIME)), 0, N'Cuota vencida', 2);
 GO
 
--- =====================================================================
 -- Gym Control (SQL Server) - 04: vistas y función que usa la aplicación
--- =====================================================================
 USE bd_gimnasio;
 GO
 
